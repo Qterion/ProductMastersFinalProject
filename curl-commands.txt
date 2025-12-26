@@ -1,0 +1,32 @@
+# Регистрация
+curl -X POST http://localhost:8080/auth/register -H "Content-Type: application/json" -d "{\"email\":\"newuser@test.com\",\"password\":\"password123\",\"firstName\":\"Имя\",\"lastName\":\"Фамилия\",\"phoneNumber\":\"+7 (999) 123-45-67\"}"
+
+# Вход
+curl -X POST http://localhost:8080/auth/login -H "Content-Type: application/json" -d "{\"email\":\"client@test.com\",\"password\":\"password123\"}"
+
+# Получить текущего пользователя
+curl -X GET http://localhost:8080/users/me -H "Authorization: Bearer YOUR_TOKEN"
+
+# Обновить данные
+curl -X PUT http://localhost:8080/users/me -H "Authorization: Bearer YOUR_TOKEN" -H "Content-Type: application/json" -d "{\"firstName\":\"Новое имя\",\"lastName\":\"Новая фамилия\"}"
+
+# Список автомобилей
+curl -X GET http://localhost:8080/cars
+
+# Получить автомобиль по ID
+curl -X GET http://localhost:8080/cars/1
+
+# Создать автомобиль (OWNER)
+curl -X POST http://localhost:8080/cars -H "Authorization: Bearer OWNER_TOKEN" -H "Content-Type: application/json" -d "{\"brand\":\"Tesla\",\"model\":\"Model 3\",\"year\":2023,\"color\":\"Белый\",\"licensePlate\":\"ТЕСТ001\",\"dailyPrice\":7000.00}"
+
+# Создать бронирование
+curl -X POST http://localhost:8080/bookings -H "Authorization: Bearer CLIENT_TOKEN" -H "Content-Type: application/json" -d "{\"carId\":1,\"startDate\":\"2024-02-01\",\"endDate\":\"2024-02-05\"}"
+
+# Мои бронирования
+curl -X GET http://localhost:8080/users/me/bookings -H "Authorization: Bearer CLIENT_TOKEN"
+
+# Добавить отзыв
+curl -X POST http://localhost:8080/cars/1/reviews -H "Authorization: Bearer CLIENT_TOKEN" -H "Content-Type: application/json" -d "{\"rating\":5,\"comment\":\"Отличный автомобиль!\"}"
+
+# Получить отзывы
+curl -X GET http://localhost:8080/cars/1/reviews
